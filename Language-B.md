@@ -24,8 +24,9 @@ This wiki page covers some of the features of Language B, a DSL for modelling co
 
       data:
 	    /* read the blood pressure */
+            /* the value in braces is specific to your runtime environment */
 	    systolic_blood_pressure := read last
-	      {systolic blood pressure}; /* the value in braces is specific to your runtime environment */
+	      {systolic blood pressure}; 
 	    /* If the height is larger than height_threshold, output a message */
 	    systolic_pressure_threshold := 140; 
 	    stdout_dest := destination
@@ -84,7 +85,7 @@ Slots that are not required may be left blank. These are `institution`, `author`
 
 ###Library category
 
-The library category contains metadata that allows categorize the MLM and to put it in context of scientific research.
+The library category contains metadata that allows one to categorize the MLM and to put it in context of scientific research.
 
 The slots are `purpose`, `explanation`, `keywords`, `citations` and, optionally, `links`. All of these fields may be left blank if the information is not available.
 
@@ -148,3 +149,11 @@ In the introductory example, a message is printed on STDOUT.
     ;;
 
 The destination `stdout_dest` has been previously declared in the `data` slot. It could be an e-mail destination as well.
+
+## CIG Editing in Eclipse
+
+The following smart editing features may be useful:
+* Use Outline panel to move between  a program's outline and editing windows
+* CTRL + SPACE BAR to get an auto-completion suggestion
+* CTRL + Click to jump between a sub-element and its parent definition
+* Hover over an element to get a description over the element
