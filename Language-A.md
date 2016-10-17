@@ -31,16 +31,16 @@ This wiki page covers some of the features of Language A, a DSL for modelling co
     Action flag_eligible_for_ART:
       "Flag patient for" "ART"
 
-    /* Recommendation for determining ART eligibility in children and adults agerd 5 and above with 
-     * asymptomatic to mild HIV disease
+    /* Recommendation for determining ART eligibility in children and adults aged
+     * 5 and above with asymptomatic to mild HIV disease
      */
     Recommendation ART_eligibility_in_patients_from_5_years_with_mild_HIV:
 	    Conditions not_on_ART, child_from_5_years, positive_rapid_HIV_test, 
 		    adult_CD4_count_threshold, asymptomatic_to_mild_HIV
 	    Actions flag_eligible_for_ART			
 	
-    /* Recommendation for determining ART eligibility in children and adults aged 5 years and above
-     * with advanced to severe HIV disease
+    /* Recommendation for determining ART eligibility in children and adults aged 
+     * 5 years and above with advanced to severe HIV disease
      */
     Recommendation ART_eligibility_in_patients_from_5_years_with_severe_HIV:
 	    Conditions not_on_ART, positive_rapid_HIV_test, advanced_to_severe_HIV,
@@ -89,3 +89,11 @@ A `Recommendation` begins with the Recommendation keyword followed by the name o
 	    Conditions not_on_ART, positive_rapid_HIV_test, advanced_to_severe_HIV,
      		child_from_5_years 
 	    Actions flag_eligible_for_ART			
+
+## CIG Editing in Eclipse
+
+The following smart editing features may be useful:
+* Use Outline panel to move between  a program's outline and editing windows
+* CTRL + SPACE BAR to get an auto-completion suggestion
+* CTRL + Click to jump between a sub-element and its parent definition
+* Hover over an element to get a description over the element
