@@ -17,7 +17,7 @@ This wiki page covers some of the features of Language B, a domain-specific lang
     library: 
         purpose: Determine ART eligibility in patients from 5 years;;
         explanation: Reads conditions for determining ART eligibility in patients 
-              from 5 years with mild HIV and specifies appropriate recommended actions;;
+           from 5 years with mild HIV and specifies appropriate recommended actions;;
         keywords: HIV, ART, eligibility, Criteria;;
         citations: ;;
         links: ;;
@@ -26,7 +26,8 @@ This wiki page covers some of the features of Language B, a domain-specific lang
         type: data_driven;;
 
         data: 
-		    /* Read last HIV test result, ART status, CD4 count, HIV clinical stage, and age of the patient */    	
+		    /* Read last HIV test result, ART status, CD4 count, 
+                     * HIV clinical stage, and age of the patient */    	
         	ART_status := read last {On ART};
           	HIV_rapid_test_result := read last {HIV rapid test result};
           	CD4_count_test_result := read last {CD4 count};
@@ -46,7 +47,8 @@ This wiki page covers some of the features of Language B, a domain-specific lang
 
         logic:
         	if (ART_status = not_on_ART and HIV_rapid_test_result = positive and
-        	  CD4_count_test_result <= CD4_count_threshold and WHO_clinical_stage = asymptomatic_to_mild_HIV and
+        	  CD4_count_test_result <= CD4_count_threshold and 
+                  WHO_clinical_stage = asymptomatic_to_mild_HIV and
         	  age >= child_minimum_age) then
         		CONCLUDE TRUE;
         	else
