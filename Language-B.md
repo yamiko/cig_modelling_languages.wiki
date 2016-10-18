@@ -16,7 +16,8 @@ This wiki page covers some of the features of Language B, a domain-specific lang
 
     library: 
         purpose: Determine ART eligibility in patients from 5 years;;
-        explanation: Reads conditions for determining ART eligibility in patients from 5 years with mild HIV and specifies appropriate recommended actions;;
+        explanation: Reads conditions for determining ART eligibility in patients 
+              from 5 years with mild HIV and specifies appropriate recommended actions;;
         keywords: HIV, ART, eligibility, Criteria;;
         citations: ;;
         links: ;;
