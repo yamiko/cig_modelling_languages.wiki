@@ -3,53 +3,59 @@
 This wiki page covers some of the features of Language B, a domain-specific language (DSL) for modelling computer-interpretable guidelines (CIGs) using medical logic modules (MLMs).
 
 ## Sample CIG in Language B
-    maintenance:
-      title: Blood pressure check;;
-      mlmname: blood_pressure;;
-      arden: Version 2.1;;  version: 1.02;;
-      institution: Technical University Brunswick;;
-      author: Hannes Flicka (h.flicka@tu-bs.de);;
-      specialist: ;;
-      date: 2011-09-20;;
-      validation: testing;;
+    maintenance: 
+        title: ART_eligibility_in_patients_from_5_years_with_mild_HIV;;
+        mlmname: ART_eligibility_in_patients_from_5_years_with_mild_HIV;;
+        arden: version 2.5;;
+        version: 1.0;;
+        institution: UCT;;
+        author: Yamiko Joseph Msosa;;
+        specialist: ;;
+        date: 2016-07-09;;
+        validation: testing;;
 
-    library:
-      purpose: check if the blood pressure is within limits;;
-      explanation: This MLM is an example for reading data and writing a message;;
-      keywords: blood pressure; categorization;;
-      citations: ;;
+    library: 
+        purpose: Determine ART eligibility in patients from 5 years;;
+        explanation: Reads conditions for determining ART eligibility in patients from 5 years with mild HIV and specifies appropriate recommended actions;;
+        keywords: HIV, ART, eligibility, Criteria;;
+        citations: ;;
+        links: ;;
 
     knowledge:
-      type: data-driven;;
+        type: data_driven;;
 
-      data:
-	    /* read the blood pressure */
-            /* the value in braces is specific to your runtime environment */
-	    systolic_blood_pressure := read last
-	      {systolic blood pressure}; 
-	    /* If the height is larger than height_threshold, output a message */
-	    systolic_pressure_threshold := 140; 
-	    stdout_dest := destination
-	      {stdout};
-      ;;
+        data: 
+		    /* Read last HIV test result, ART status, CD4 count, HIV clinical stage, and age of the patient */    	
+        	ART_status := read last {On ART};
+          	HIV_rapid_test_result := read last {HIV rapid test result};
+          	CD4_count_test_result := read last {CD4 count};
+          	WHO_clinical_stage := read last {WHO clinical stage};
+        	age := read last {age};
+        	
+        	/* Defining thresholds and values */
+        	positive := "positive";
+        	not_on_ART := "No";
+        	asymptomatic_to_mild_HIV := "WHO stage 1/2";
+        	CD4_count_threshold := 350; // age in weeks  	
+        	child_minimum_age := 260; // age in weeks  	
+        	dashboard := DESTINATION{patient dashboard};	
+        ;;
 
-      evoke: null_event;;
+        evoke: ;;
 
-      logic:
-	    if (systolic_blood_pressure is not number) then
-		    conclude false;
-	    endif;
-	    if (systolic_blood_pressure >= systolic_pressure_threshold) then
-		    conclude true;
-	    else
-		    conclude false;
-	    endif;
-      ;;
+        logic:
+        	if (ART_status = not_on_ART and HIV_rapid_test_result = positive and
+        	  CD4_count_test_result <= CD4_count_threshold and WHO_clinical_stage = asymptomatic_to_mild_HIV and
+        	  age >= child_minimum_age) then
+        		CONCLUDE TRUE;
+        	else
+        		CONCLUDE FALSE;	
+        	endif
+        ;;
 
-      action:
-	    write "Your blood pressure is too high"
-	      at stdout_dest;
-      ;;
+        action: 
+        	write "Flag patient for ART" at dashboard; 
+        ;;
 
     end:
 	
