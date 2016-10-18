@@ -117,29 +117,32 @@ Variable specifiers are not case sensitive. They have to begin with a letter and
 
 In the introductory example, the data slot contains the following read statement:
 
-    systolic_blood_pressure := read last
-      {systolic blood pressure};
+    HIV_rapid_test_result := read last {HIV rapid test result};
 
-It is supposed to read a list of blood pressure values and take the last one of these values as denoted by the `last` operator.
+It is supposed to read a list of HIV rapid test results and take the last one of these values as denoted by the `last` operator.
 Another example would be:
 
-    (systolic_blood_pressure, pulse) := read last 3 from
-      {systolic blood pressure, pulse};
+    (HIV_rapid_test_result, CD4_count_test_result) := 
+        read last 3 {HIV rapid test result, CD4 count};
+         
 
-This example reads the last three values of each of the two different data rows pulse and systolic blood pressure. As you can see, multiple values may be assigned at once.
+This example reads the last three values of each of the two different data rows HIV rapid test result and CD4 count. As you can see, multiple values may be assigned at once.
 
 ###Logic slot
 
 In this slot, computations are done in order to make a decision.
 If a `conclude true`; statement is executed during this section, the `action` slot is run in order to inform the user about the results of the MLM. Accordingly, on `conclude false`;, the `action` slot will not be executed.
 
-In the sample MLM `blood_pressure` it is being checked if the systolic blood pressure exceeds the common threshold:
+In the sample MLM `ART_eligibility_in_patients_from_5_years_with_mild_HIV` it is being checked if the patient is HIV positive, has an asymptomatic to mild HIV disease a exceeds the common threshold, is aged 5 and above and CD4 count goes below threshold:
 
-    if (systolic_blood_pressure >= systolic_pressure_threshold) then
-      conclude true;
+    if (ART_status = not_on_ART and HIV_rapid_test_result = positive and
+      CD4_count_test_result <= CD4_count_threshold and 
+      WHO_clinical_stage = asymptomatic_to_mild_HIV and
+      age >= child_minimum_age) then
+        CONCLUDE TRUE;
     else
-      conclude false;
-    endif;
+        CONCLUDE FALSE;	
+    endif
 
 ###Action slot
 
@@ -151,14 +154,13 @@ This could be:
 * Triggering an alarm
 * etc…
 
-In the introductory example, a message is printed on STDOUT.
+In the introductory example, a message is printed to an application's dashboard.
 
     action:
-	    write "Your blood pressure is too high"
-	      at stdout_dest;
+      	write "Flag patient for ART" at dashboard; 
     ;;
 
-The destination `stdout_dest` has been previously declared in the `data` slot. It could be an e-mail destination as well.
+The destination `dashboard` has been previously declared in the `data` slot. It could be an e-mail destination as well.
 
 ## CIG Editing in Eclipse
 
