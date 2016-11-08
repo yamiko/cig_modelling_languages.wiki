@@ -3,7 +3,7 @@
 This wiki page covers some of the features of Language A, a domain-specific language (DSL) for modelling computer-interpretable guidelines (CIGs).
 
 ## Sample CIG in Language A
-    * Patient not on ART */	
+    /* Patient not on ART */	
     Condition not_on_ART:
         'On ART' is No
 	
